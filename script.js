@@ -417,6 +417,7 @@ const questions = [
 
 
 
+document.writeln('hello')
 
 
 
@@ -427,8 +428,7 @@ const questions = [
 
 
 
-
-let wrongVoice =new Audio('Wrong.wav')
+let wrongVoice =new Audio('wrong.wav')
 let correctVoice =new Audio('Correct.wav')
 
 
@@ -453,7 +453,7 @@ let showQuestion=()=>{
     let currentQuestion = questions[currentQuestionIndex]
     let questionNo = currentQuestionIndex+1
 
-    questionElement.innerHTML=`${questionNo +"➡️ "+currentQuestion.question}`
+    questionElement.innerHTML=`${questionNo +"➡️"+currentQuestion.question}`
 
     currentQuestion.answer.map((ans)=>{
         let button = document.createElement('button')
@@ -476,7 +476,7 @@ let showQuestion=()=>{
 
 let selectBtn =(e)=>{
     let selected = e.target
-    let isCorrect = selected.dataset.correct==='true'
+    let isCorrect = selected.dataset.correct === 'true'
     if(isCorrect){
         selected.classList.add('correct')
         score++
